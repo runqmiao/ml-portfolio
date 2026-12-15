@@ -36,7 +36,7 @@ import resource
 rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss   # 进程历史峰值
 ```
 
-import 完 torch 峰值已经几百 MB，再载入 1 MB 模型根本抬不高 → 「载入增量」全是 `0.00 MB`。**不是坏了，是语义不对。**
+import 完 torch 峰值已经几百 MB，再载入 1 MB 模型根本抬不高 → 「载入增量」全是 `0.00 MB`。**这是测量语义不对造成的。**
 
 ### 2.2 第二版：`ps -o rss=`（也错）
 
