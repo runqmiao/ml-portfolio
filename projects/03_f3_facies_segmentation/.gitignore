@@ -1,0 +1,16 @@
+# ---- 数据：F3 原始数据 2.1 GB，从 Zenodo 重新下载 ----
+data/
+raw/
+# ---- 模型权重（可重训） ----
+*.pt
+*.pth
+*.ckpt
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+# ---- 编辑器 / 系统 ----
+.DS_Store
+.idea/
+.vscode/
+*.log

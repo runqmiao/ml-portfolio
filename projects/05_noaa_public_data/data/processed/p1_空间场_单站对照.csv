@@ -1,0 +1,17 @@
+﻿考卷,方法,MAE_cm
+随机 5%,single_nh,1.531
+随机 5%,single_sp,1.508
+随机 5%,noharm,1.469
+随机 5%,noharm_sp,1.469
+连续 24h,single_nh,2.569
+连续 24h,single_sp,3.125
+连续 24h,noharm,2.423
+连续 24h,noharm_sp,2.432
+连续 72h,single_nh,3.322
+连续 72h,single_sp,4.084
+连续 72h,noharm,2.669
+连续 72h,noharm_sp,2.68
+连续 168h,single_nh,4.321
+连续 168h,single_sp,5.127
+连续 168h,noharm,2.896
+连续 168h,noharm_sp,2.891

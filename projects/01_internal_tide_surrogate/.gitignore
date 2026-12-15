@@ -1,0 +1,63 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+.ipynb_checkpoints/
+
+# ---- Virtual envs ----
+.venv/
+venv/
+env/
+
+# ---- Project artifacts ----
+outputs/checkpoints/*.pt
+outputs/figures/*.png
+outputs/metrics/*.json
+data/ideal/*.npz
+data/ideal/*.csv
+data/real/*.npz
+data/real/*.nc
+
+# Keep directory placeholders
+!**/.gitkeep
+
+# ---- OS / IDE ----
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# ---- SCHISM 2DV 算例输出（体积大，只留输入与脚本） ----
+schism_2dv/outputs/
+schism_2dv_truth/outputs/
+schism_2dv_truth_sponge/outputs/
+schism_2dv_truth_amp1/outputs/
+schism_2dv_truth_ubc/outputs/
+schism_2dv/outputs_*/
+schism_2dv_*/outputs/
+schism_2dv_*/run.log
+schism_2dv_*/hotsed*.nc
+*.nc
+
+# ---- 大数据集与中间数组 ----
+data/real/scs_public/
+synthetic/**/*.npz
+synthetic/**/*.nc
+data/ml/
+*.png
+
+# ---- 2026-12 归档：只留代码与文档，数据/中间数组/大图不进库 ----
+results/**/*.npz
+results/**/*.npy
+results/**/*.pt
+data/
+synthetic/**/*.mat
+scripts/**/*.npy
+scripts/**/*.npz
+*.log

@@ -1,0 +1,25 @@
+模型 ckpt_resnet_joint.pt
+采样 inline 121 条、crossline 190 条
+  inline 20/121
+  inline 40/121
+  inline 60/121
+  inline 80/121
+  inline 100/121
+  inline 120/121
+  crossline 20/190
+  crossline 40/190
+  crossline 60/190
+  crossline 80/190
+  crossline 100/190
+  crossline 120/190
+  crossline 140/190
+  crossline 160/190
+  crossline 180/190
+标签一致性抽检: 90.0% 的体素列完全相同
+
+正交一致率        0.9824  (10.6M 体素)
+  层位边界带      0.9544
+  区块内部        0.9921
+人工标签两侧一致率 0.9943   <- 人力上限
+两侧一致时准确率   0.9893
+两侧不一致时准确率  0.4431 (inline 侧) / 0.4696 (crossline 侧)

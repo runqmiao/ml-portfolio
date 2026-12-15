@@ -1,0 +1,21 @@
+# 实测通过的版本组合（macOS arm64 / Apple Silicon, MPS 可用）
+# 环境：conda env `celt_env`，Python 3.11.11
+numpy==2.4.6
+pandas==2.3.3
+scipy==1.17.1
+matplotlib==3.10.8
+xarray==2025.6.1
+h5netcdf==1.8.3          # 读 OISST 的 NetCDF4 文件（不装 netCDF4 也能读）
+h5py==3.16.0
+scikit-learn==1.9.1
+torch==2.15.0
+
+# 只在 07_导出ONNX.py 用到
+onnx==1.23.2
+onnxruntime==1.32.0
+
+# 只在 notebooks/ 教学版用到（注册 jupyter 内核）
+ipykernel>=6.29
+
+# 可选：想直接把数据写 parquet 再加
+# pyarrow

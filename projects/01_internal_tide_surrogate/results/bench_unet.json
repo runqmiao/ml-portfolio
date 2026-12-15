@@ -1,0 +1,10 @@
+{
+ "tag": "unet",
+ "onnx_mb": 1.093822,
+ "ts_mb": 1.13478,
+ "max_abs_diff": 1.0967254638671875e-05,
+ "ms_per_frame_torch_cpu": 14.100649952888489,
+ "ms_per_frame_ort_cpu": 9.904387593269348,
+ "schism_s_per_frame": 36.4,
+ "speedup_ort": 3675.138887409463
+}

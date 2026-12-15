@@ -1,0 +1,188 @@
+device = mps
+{'train': 395, 'val': 58, 'test': 128}
+class freq: [0.039, 0.043, 0.152, 0.056, 0.085, 0.139, 0.143, 0.084, 0.151, 0.107]
+class weight: [1.27, 1.23, 0.84, 1.14, 1.0, 0.87, 0.86, 1.01, 0.85, 0.94]
+  ep1 it50/197 loss=2.4844
+  ep1 it100/197 loss=2.0984
+  ep1 it150/197 loss=1.8654
+[ep   1] loss=1.7069  val_mIoU=0.5218  val_acc=0.7190  42s
+   * best -> 0.5218
+  ep2 it50/197 loss=1.0256
+  ep2 it100/197 loss=0.9352
+  ep2 it150/197 loss=0.8747
+[ep   2] loss=0.8268  val_mIoU=0.6900  val_acc=0.8310  40s
+   * best -> 0.6900
+  ep3 it50/197 loss=0.6180
+  ep3 it100/197 loss=0.5722
+  ep3 it150/197 loss=0.5352
+[ep   3] loss=0.5099  val_mIoU=0.7570  val_acc=0.8858  40s
+   * best -> 0.7570
+  ep4 it50/197 loss=0.4158
+  ep4 it100/197 loss=0.3985
+  ep4 it150/197 loss=0.3846
+[ep   4] loss=0.3697  val_mIoU=0.8816  val_acc=0.9259  40s
+   * best -> 0.8816
+  ep5 it50/197 loss=0.3005
+  ep5 it100/197 loss=0.2987
+  ep5 it150/197 loss=0.2948
+[ep   5] loss=0.2928  val_mIoU=0.9050  val_acc=0.9485  40s
+   * best -> 0.9050
+  ep6 it50/197 loss=0.3046
+  ep6 it100/197 loss=0.3024
+  ep6 it150/197 loss=0.2825
+[ep   6] loss=0.2720  val_mIoU=0.9183  val_acc=0.9562  40s
+   * best -> 0.9183
+  ep7 it50/197 loss=0.2231
+  ep7 it100/197 loss=0.2206
+  ep7 it150/197 loss=0.2256
+[ep   7] loss=0.2228  val_mIoU=0.9283  val_acc=0.9617  40s
+   * best -> 0.9283
+  ep8 it50/197 loss=0.2253
+  ep8 it100/197 loss=0.2074
+  ep8 it150/197 loss=0.2091
+[ep   8] loss=0.2085  val_mIoU=0.8915  val_acc=0.9204  40s
+  ep9 it50/197 loss=0.2178
+  ep9 it100/197 loss=0.2136
+  ep9 it150/197 loss=0.2076
+[ep   9] loss=0.2091  val_mIoU=0.9442  val_acc=0.9692  40s
+   * best -> 0.9442
+  ep10 it50/197 loss=0.1851
+  ep10 it100/197 loss=0.1786
+  ep10 it150/197 loss=0.1829
+[ep  10] loss=0.1823  val_mIoU=0.9499  val_acc=0.9723  40s
+   * best -> 0.9499
+  ep11 it50/197 loss=0.1921
+  ep11 it100/197 loss=0.1825
+  ep11 it150/197 loss=0.1784
+[ep  11] loss=0.1760  val_mIoU=0.9509  val_acc=0.9742  40s
+   * best -> 0.9509
+  ep12 it50/197 loss=0.1699
+  ep12 it100/197 loss=0.1673
+  ep12 it150/197 loss=0.1656
+[ep  12] loss=0.1648  val_mIoU=0.9472  val_acc=0.9731  39s
+  ep13 it50/197 loss=0.1642
+  ep13 it100/197 loss=0.1721
+  ep13 it150/197 loss=0.1819
+[ep  13] loss=0.1848  val_mIoU=0.9505  val_acc=0.9722  39s
+  ep14 it50/197 loss=0.1725
+  ep14 it100/197 loss=0.1820
+  ep14 it150/197 loss=0.1819
+[ep  14] loss=0.1855  val_mIoU=0.9515  val_acc=0.9744  40s
+   * best -> 0.9515
+  ep15 it50/197 loss=0.1785
+  ep15 it100/197 loss=0.1651
+  ep15 it150/197 loss=0.1601
+[ep  15] loss=0.1568  val_mIoU=0.9432  val_acc=0.9695  39s
+  ep16 it50/197 loss=0.1776
+  ep16 it100/197 loss=0.1741
+  ep16 it150/197 loss=0.1683
+[ep  16] loss=0.1634  val_mIoU=0.9415  val_acc=0.9701  39s
+  ep17 it50/197 loss=0.1525
+  ep17 it100/197 loss=0.1464
+  ep17 it150/197 loss=0.1506
+[ep  17] loss=0.1496  val_mIoU=0.9338  val_acc=0.9597  40s
+  ep18 it50/197 loss=0.1536
+  ep18 it100/197 loss=0.1380
+  ep18 it150/197 loss=0.1397
+[ep  18] loss=0.1373  val_mIoU=0.9518  val_acc=0.9733  40s
+   * best -> 0.9518
+  ep19 it50/197 loss=0.1165
+  ep19 it100/197 loss=0.1189
+  ep19 it150/197 loss=0.1117
+[ep  19] loss=0.1143  val_mIoU=0.9520  val_acc=0.9748  40s
+   * best -> 0.9520
+  ep20 it50/197 loss=0.1130
+  ep20 it100/197 loss=0.1054
+  ep20 it150/197 loss=0.1044
+[ep  20] loss=0.1051  val_mIoU=0.9535  val_acc=0.9759  39s
+   * best -> 0.9535
+  ep21 it50/197 loss=0.0945
+  ep21 it100/197 loss=0.1032
+  ep21 it150/197 loss=0.0976
+[ep  21] loss=0.0993  val_mIoU=0.9573  val_acc=0.9779  40s
+   * best -> 0.9573
+  ep22 it50/197 loss=0.0834
+  ep22 it100/197 loss=0.0928
+  ep22 it150/197 loss=0.0881
+[ep  22] loss=0.0864  val_mIoU=0.9556  val_acc=0.9743  40s
+  ep23 it50/197 loss=0.0737
+  ep23 it100/197 loss=0.0758
+  ep23 it150/197 loss=0.0772
+[ep  23] loss=0.0772  val_mIoU=0.9546  val_acc=0.9772  40s
+  ep24 it50/197 loss=0.0795
+  ep24 it100/197 loss=0.0833
+  ep24 it150/197 loss=0.0841
+[ep  24] loss=0.0838  val_mIoU=0.9484  val_acc=0.9754  40s
+  ep25 it50/197 loss=0.0736
+  ep25 it100/197 loss=0.0753
+  ep25 it150/197 loss=0.0733
+[ep  25] loss=0.0725  val_mIoU=0.9550  val_acc=0.9789  40s
+  ep26 it50/197 loss=0.0723
+  ep26 it100/197 loss=0.0717
+  ep26 it150/197 loss=0.0749
+[ep  26] loss=0.0747  val_mIoU=0.9635  val_acc=0.9807  40s
+   * best -> 0.9635
+  ep27 it50/197 loss=0.0609
+  ep27 it100/197 loss=0.0669
+  ep27 it150/197 loss=0.0689
+[ep  27] loss=0.0683  val_mIoU=0.9638  val_acc=0.9809  40s
+   * best -> 0.9638
+  ep28 it50/197 loss=0.0632
+  ep28 it100/197 loss=0.0652
+  ep28 it150/197 loss=0.0658
+[ep  28] loss=0.0688  val_mIoU=0.9618  val_acc=0.9795  40s
+  ep29 it50/197 loss=0.0704
+  ep29 it100/197 loss=0.0673
+  ep29 it150/197 loss=0.0681
+[ep  29] loss=0.0729  val_mIoU=0.9508  val_acc=0.9759  40s
+  ep30 it50/197 loss=0.0693
+  ep30 it100/197 loss=0.0708
+  ep30 it150/197 loss=0.0696
+[ep  30] loss=0.0696  val_mIoU=0.9666  val_acc=0.9822  40s
+   * best -> 0.9666
+  ep31 it50/197 loss=0.0698
+  ep31 it100/197 loss=0.0668
+  ep31 it150/197 loss=0.0659
+[ep  31] loss=0.0667  val_mIoU=0.9650  val_acc=0.9815  40s
+  ep32 it50/197 loss=0.0706
+  ep32 it100/197 loss=0.0699
+  ep32 it150/197 loss=0.0667
+[ep  32] loss=0.0667  val_mIoU=0.9666  val_acc=0.9822  40s
+   * best -> 0.9666
+  ep33 it50/197 loss=0.0625
+  ep33 it100/197 loss=0.0659
+  ep33 it150/197 loss=0.0629
+[ep  33] loss=0.0617  val_mIoU=0.9655  val_acc=0.9809  39s
+  ep34 it50/197 loss=0.0645
+  ep34 it100/197 loss=0.0593
+  ep34 it150/197 loss=0.0605
+[ep  34] loss=0.0604  val_mIoU=0.9674  val_acc=0.9826  39s
+   * best -> 0.9674
+  ep35 it50/197 loss=0.0762
+  ep35 it100/197 loss=0.0715
+  ep35 it150/197 loss=0.0702
+[ep  35] loss=0.0699  val_mIoU=0.9675  val_acc=0.9825  40s
+   * best -> 0.9675
+  ep36 it50/197 loss=0.0608
+  ep36 it100/197 loss=0.0602
+  ep36 it150/197 loss=0.0573
+[ep  36] loss=0.0580  val_mIoU=0.9683  val_acc=0.9831  40s
+   * best -> 0.9683
+  ep37 it50/197 loss=0.0637
+  ep37 it100/197 loss=0.0676
+  ep37 it150/197 loss=0.0645
+[ep  37] loss=0.0624  val_mIoU=0.9682  val_acc=0.9831  40s
+  ep38 it50/197 loss=0.0613
+  ep38 it100/197 loss=0.0584
+  ep38 it150/197 loss=0.0585
+[ep  38] loss=0.0585  val_mIoU=0.9679  val_acc=0.9827  40s
+  ep39 it50/197 loss=0.0590
+  ep39 it100/197 loss=0.0614
+  ep39 it150/197 loss=0.0598
+[ep  39] loss=0.0581  val_mIoU=0.9687  val_acc=0.9833  40s
+   * best -> 0.9687
+  ep40 it50/197 loss=0.0573
+  ep40 it100/197 loss=0.0584
+  ep40 it150/197 loss=0.0591
+[ep  40] loss=0.0599  val_mIoU=0.9681  val_acc=0.9830  41s
+完成，best val mIoU = 0.9687

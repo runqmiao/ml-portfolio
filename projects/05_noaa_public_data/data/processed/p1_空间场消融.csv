@@ -1,0 +1,13 @@
+﻿考卷,输入,MAE_cm
+随机 5%,normal,1.469
+随机 5%,zero,1.451
+随机 5%,shift,1.484
+连续 24h,normal,2.432
+连续 24h,zero,2.452
+连续 24h,shift,2.505
+连续 72h,normal,2.68
+连续 72h,zero,2.722
+连续 72h,shift,2.783
+连续 168h,normal,2.891
+连续 168h,zero,2.973
+连续 168h,shift,3.017

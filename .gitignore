@@ -1,0 +1,32 @@
+# ---- 数据：一律不入库，用各项目 README 的下载/生成脚本重建 ----
+data/raw/
+**/data/raw/
+**/*.nc
+**/*.nc4
+**/*.tiff
+**/*.tif
+**/*.mat
+**/*.pkl
+**/*.tar.gz
+**/*.h5
+**/*.hdf5
+
+# ---- 模型权重与中间数组 ----
+**/*.pt
+**/*.pth
+**/*.ckpt
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+venv/
+
+# ---- 编辑器 / 系统 ----
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.log

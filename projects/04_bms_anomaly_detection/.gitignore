@@ -1,0 +1,11 @@
+# ---- 训练权重（可由脚本重训） ----
+*.pt
+*.pth
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+# ---- 编辑器 / 系统 ----
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,102 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""161_run_celt_mit.py —— 对每条 MITgcm 断面跑一遍线性 CELT，得到线性基线 |u|。
+
+输入：data/ml/mitgcm_<S>.npz（160 生成）+ ../mitgcm-slope/sec_<S>/T.init
+输出：data/celt_mit_<S>.npz   键 uamp(nx,nz) / mit_amp(nx,nz) / corr / H / x_km
+      其中 uamp 已插值到 MIT 网格（x=0 深端、z 向下、索引 0 海表）
+
+用法：python 161_run_celt_mit.py [S ...]
+"""
+import os, sys, glob
+import numpy as np
+from scipy.interpolate import interp1d
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+PROJ = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+from celt_py import celt
+
+MIT = os.path.join(os.path.dirname(PROJ), "mitgcm-slope")
+OM = 2 * np.pi / 44712.0
+NX, NZ = 83, 200
+
+
+def mit_amp(d, tmin=0.3):
+    """MIT u 的 M2 振幅（去水平平均，逐格点最小二乘）。"""
+    u, t = d["u"].astype("f8"), d["t"]
+    sel = t >= tmin
+    tt = t[sel] * 86400.0
+    uu = u[sel] - u[sel].mean(axis=1, keepdims=True)
+    c, s = np.cos(OM * tt), np.sin(OM * tt)
+    A = (uu * c[:, None, None]).sum(0) * 2.0 / sel.sum()
+    B = (uu * s[:, None, None]).sum(0) * 2.0 / sel.sum()
+    return np.hypot(A, B)
+
+
+def n2_profile(sec, Hmax, nz=200):
+    """从 sec 的 T.init 反算 N2(z)，返回 (nz,) 海表优先。"""
+    T = np.fromfile(os.path.join(MIT, "sec_" + sec, "T.init"), dtype=">f8").reshape(200, NX)
+    bathy = np.fromfile(os.path.join(MIT, "sec_" + sec, "bathy.bin"), dtype=">f8")
+    dz = (np.abs(bathy).max() + 20.0) / 200
+    icol = int(np.argmax(np.abs(bathy)))
+    Tcol = T[:, icol]
+    N2 = np.zeros(200)
+    N2[1:-1] = 9.81 * 1e-3 * (Tcol[:-2] - Tcol[2:]) / (2 * dz)
+    N2[0], N2[-1] = N2[1], N2[-2]
+    N2 = np.maximum(N2, 1e-8)
+    zc = dz * (np.arange(200) + 0.5)            # 正向下
+    zlev = np.linspace(0, Hmax, nz)
+    return np.interp(zlev, zc, N2)
+
+
+def run(sec):
+    dd = np.load(os.path.join(PROJ, "data", "ml", "mitgcm_%s.npz" % sec))
+    H, x_km = dd["H"], dd["x_km"]
+    amp_mit = mit_amp(dd)
+    nz = 200
+    N2p = n2_profile(sec, H.max(), nz)
+    Hmax = H.max()
+    zlev = np.linspace(0, Hmax, nz)             # 海表优先
+
+    H_s = H[::-1]                                # 浅→深
+    x = x_km * 1000.0
+    X = 0.5 * (x[:-1] + x[1:])
+    N2_s = np.tile(N2p, (len(H_s), 1))           # 同一层结，按断面铺
+    Nm = 5
+    A0 = np.zeros(Nm, complex); B0 = np.zeros(Nm, complex); B0[0] = 0.05
+
+    u, p, h, A, B, c, k, uA, uB, pA, pB = celt(H_s, X, A0, B0, N2_s, OM, 0.0, 0.01, x, zlev)
+    u = np.asarray(u)
+    if u.shape != (len(x), nz):
+        u = u.T if u.shape == (nz, len(x)) else u
+    cand = [np.abs(u), np.abs(u)[::-1, :]]
+
+    # 选方向：与 MIT 振幅场在湿格点上的相关更高者
+    zz = dd["z"][0]                     # (nx,nz) 负 z 坐标
+    wet = zz >= -H[:, None]
+    best, bc = None, -9
+    for c in cand:
+        r = np.corrcoef(c[wet], amp_mit[wet])[0, 1]
+        if r > bc:
+            best, bc = c, r
+
+    np.savez_compressed(os.path.join(PROJ, "data", "celt_mit_%s.npz" % sec),
+                        uamp=best.astype("f4"), mit_amp=amp_mit.astype("f4"),
+                        corr=bc, H=H, x_km=x_km)
+    print("  %-10s CELT|u|max %.3f  MIT|u|max %.3f  比值 %.2f  相关 %.2f"
+          % (sec, best.max(), np.nanmax(amp_mit), best.max() / np.nanmax(amp_mit), bc))
+
+
+def main():
+    secs = sys.argv[1:] or sorted(
+        os.path.basename(p)[9:-4] for p in glob.glob(os.path.join(PROJ, "data", "ml", "mitgcm_*.npz")))
+    for s in secs:
+        try:
+            run(s)
+        except Exception as e:
+            print("  %-10s 失败 %s" % (s, e))
+
+
+if __name__ == "__main__":
+    main()

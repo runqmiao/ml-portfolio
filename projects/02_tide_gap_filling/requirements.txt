@@ -1,0 +1,17 @@
+# 本项目实测通过的版本（Python 3.11.11，macOS arm64）
+# 用固定版本号而不是 "numpy" 裸写，是为了让别人 clone 下来能复现你的结果。
+# 别人用 `pip install -r requirements.txt` 就能装到一模一样的版本。
+
+numpy==2.4.6
+pandas==2.3.3
+scipy==1.17.1
+matplotlib==3.10.8
+
+# 深度学习
+torch==2.15.0
+
+# 后面 Step 5 才会用到，先留在这里并注释说明用途
+# scikit-learn==1.7.2        # 只用来做最后的线性回归对照 / 指标计算
+# h5py==3.16.0               # 读 MATLAB v7.3 (HDF5) 格式的 .mat
+# netCDF4==1.7.5.1           # 读 NetCDF（你的 SCHISM 数据）
+# pyTMD==3.0.0               # 天文潮调和分析（Step 7 分解建模）

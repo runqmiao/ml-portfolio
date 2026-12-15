@@ -1,0 +1,25 @@
+[
+  {
+    "npz": "data/ideal/ideal_paired.npz",
+    "n_held_cols": 15,
+    "gap_width": 3,
+    "linear": {
+      "rmse": 0.006052086571840878,
+      "r2": 0.9879831994334692,
+      "max_abs_error": 0.023747158035834465,
+      "n_points": 1434
+    },
+    "interp": {
+      "rmse": 0.0012837797587577436,
+      "r2": 0.9994278211600995,
+      "max_abs_error": 0.0043738723832321275,
+      "n_points": 1422
+    },
+    "network": {
+      "rmse": 0.0010422949101625686,
+      "model": "mlp",
+      "seed": "44"
+    },
+    "interp_over_network": 1.231685721805463
+  }
+]

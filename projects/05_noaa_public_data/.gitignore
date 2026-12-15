@@ -1,0 +1,11 @@
+# 原始数据不进仓库：CO-OPS 约 120 个 CSV + OISST 731 个全球日文件（约 1.3 GB）
+data/raw/
+# 中间产物（可一键重建）：panel.pkl / sst_scs.npz / 权重
+data/processed/*.pkl
+data/processed/*.npz
+data/processed/*.pt
+
+__pycache__/
+*.pyc
+.DS_Store
+.ipynb_checkpoints/
