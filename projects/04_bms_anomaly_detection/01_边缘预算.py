@@ -372,7 +372,7 @@ def 汇总(结果: list[dict], 精度: dict) -> None:
     for k, v in 精度.items():
         print(f"  {k:<40}{v * 100:>7.2f}%")
 
-    print("\n指标门槛核对（单线程口径）：")
+    print("\n单线程口径核对：")
     for _, r in 表[表.线程 == 1].iterrows():
         print(f"  {r['名称']:<28} 单帧 {r['中位ms']:>7.2f} ms "
               f"{'✓' if r['中位ms'] < 100 else '✗'} (<100ms) | "
@@ -411,10 +411,6 @@ def 画图(表) -> None:
         ax.grid(axis="x", alpha=0.25)
         for i, v in enumerate(值):
             ax.text(v, i, f" {v:.2f}", va="center", fontsize=7.5)
-        if 列 == "中位ms":
-            ax.axvline(100, color="r", ls="--", lw=0.8)
-            ax.text(100, len(单核) - 0.4, "100 ms 门槛", color="r",
-                    fontsize=7.5, ha="right", va="bottom")
 
     fig.suptitle("边缘预算：按部署口径把已有模型量一遍（单线程）", fontsize=11.5)
     fig.tight_layout(rect=(0, 0, 1, 0.94))
