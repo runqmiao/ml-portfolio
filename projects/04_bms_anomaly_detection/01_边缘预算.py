@@ -3,7 +3,7 @@
 01_边缘预算.py —— 把两个已有的模型放进"边缘设备预算"里量一遍
 
 【为什么要有这一步】
-  岗位 JD 里最硬的两条是：内存 < 4 GB、单次推理 < 100 ms。
+  最硬的两条指标是：内存 < 4 GB、单次推理 < 100 ms。
   而此前只报过"ONNX CPU 9.9 ms/帧"一个数——那是在 11 核 MacBook、默认线程下测的，
   拿到边缘设备上没有意义：
     · 边缘设备通常只有 1–2 个核，必须给"单线程"的数；
@@ -372,7 +372,7 @@ def 汇总(结果: list[dict], 精度: dict) -> None:
     for k, v in 精度.items():
         print(f"  {k:<40}{v * 100:>7.2f}%")
 
-    print("\nJD 门槛核对（单线程口径）：")
+    print("\n指标门槛核对（单线程口径）：")
     for _, r in 表[表.线程 == 1].iterrows():
         print(f"  {r['名称']:<28} 单帧 {r['中位ms']:>7.2f} ms "
               f"{'✓' if r['中位ms'] < 100 else '✗'} (<100ms) | "
@@ -413,7 +413,7 @@ def 画图(表) -> None:
             ax.text(v, i, f" {v:.2f}", va="center", fontsize=7.5)
         if 列 == "中位ms":
             ax.axvline(100, color="r", ls="--", lw=0.8)
-            ax.text(100, len(单核) - 0.4, "JD 门槛 100 ms", color="r",
+            ax.text(100, len(单核) - 0.4, "100 ms 门槛", color="r",
                     fontsize=7.5, ha="right", va="bottom")
 
     fig.suptitle("边缘预算：按部署口径把已有模型量一遍（单线程）", fontsize=11.5)
