@@ -3,7 +3,7 @@
 > 目的：给 `celt-residual-nn` 项目补上一个**物理自洽的三维场**，让残差网络有东西可学；
 > 而不是只用解析合成真值（那种做法已在 `docs/压力测试_方法失效边界.md` 里跑过一遍）。
 >
-> 诚实边界：SCHISM 也是模型。产出只能叫**非线性数值解参照（numerical reference）**，
+> 边界与局限：SCHISM 也是模型。产出只能叫**非线性数值解参照（numerical reference）**，
 > 论文里绝不能写 truth / observation。
 
 ---
