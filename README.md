@@ -1,5 +1,10 @@
 # 海洋与工程数据 × 机器学习 · 项目库与知识库
 
+[![License](https://img.shields.io/badge/license-MIT-2f6f8f.svg)](LICENSE)
+[![Docs](https://img.shields.io/badge/docs-CC%20BY--NC--SA%204.0-6b7f8c.svg)](docs/README.md)
+[![Python](https://img.shields.io/badge/python-3.10%2B-3b6ea5.svg)]()
+[![PyTorch](https://img.shields.io/badge/PyTorch-2.x-ee4c2c.svg)]()
+
 五个项目：内潮代理模型、LSTM 潮位缺测补全、F3 地震相分割、BMS 时序异常检测、NOAA 公开数据复现。每个项目目录里有独立 README，写清数据、方法、结果和适用边界。
 
 数据与权重不进仓库，各项目 README 给出下载或生成方式。
