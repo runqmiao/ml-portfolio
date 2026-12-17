@@ -5,13 +5,13 @@
 [![Python](https://img.shields.io/badge/python-3.10%2B-3b6ea5.svg)]()
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.x-ee4c2c.svg)]()
 
-五个项目：内潮代理模型、LSTM 潮位缺测补全、F3 地震相分割、BMS 时序异常检测、NOAA 公开数据复现。每个项目目录里有独立 README，写清数据、方法、结果和适用范围。
+七个项目：内潮代理模型、LSTM 潮位缺测补全、F3 地震相分割、BMS 时序异常检测、NOAA 公开数据复现、PINN 复现 KdV 内孤立波、PINN 解频域内潮边值问题（进行中）。每个项目目录里有独立 README，写清数据、方法、结果和适用范围。
 
 带结果图的总览页见 [PORTFOLIO.md](PORTFOLIO.md)。数据和权重不进仓库，各项目 README 给出下载或生成方式。
 
 ---
 
-## 1. 五个项目
+## 1. 七个项目
 
 | # | 目录 | 项目 | 问题类型 | 主要结果 |
 |---|---|---|---|---|
@@ -20,6 +20,8 @@
 | 03 | [`projects/03_f3_facies_segmentation`](projects/03_f3_facies_segmentation/) | F3 地震相语义分割 | 图像语义分割 | 外推块 mIoU **0.830**（深度查表基线 0.557）；跨方向零样本 0.870 |
 | 04 | [`projects/04_bms_anomaly_detection`](projects/04_bms_anomaly_detection/) | BMS 异常检测与边缘部署 | 时序异常 + 部署 | 段级召回 **0.978**；U-Net INT8 静态量化 **14.7 ms/帧、0.40 MB** |
 | 05 | [`projects/05_noaa_public_data`](projects/05_noaa_public_data/) | 公开数据双项目（P1 潮位补全 / P2 海温场重构） | 补全 + 空间重构 | 7 天缺口 **2.8 cm**、87 天 4.7 cm；SST 重构 RMSE **0.535 → 0.164 ℃** |
+| 06 | [`projects/06_pinn_kdv_isw`](projects/06_pinn_kdv_isw/) | PINN 复现：两层流体 KdV 内孤立波 | 物理约束神经网络 / 反问题 | 反演 ρ 误差 **0.02%**、h1/h2 1.60%、场 relL2 0.0033；算子 MAE 3.1e-4–5.5e-4（100 组） |
+| 07 | [`projects/07_pinn_freq_tide`](projects/07_pinn_freq_tide/) | PINN 解频域内潮边值问题（进行中） | 边值问题 PINN | 平底解析解 relL2 **0.039**；S5 断面最好 0.547（5% 监督点），未收敛 |
 
 每个项目目录里有独立 README（问题、数据、方法、结果、适用范围、复现入口），本文只做索引。
 
@@ -27,7 +29,7 @@
 
 ## 2. 三个共同点
 
-1. **物理先验 + 网络残差**：内潮用 CELT/SCHISM 骨架，潮位用 6 分潮调和，网络学习剩余的残差。模型最差退化为物理基线。
+1. **物理先验 + 网络残差**：内潮用 CELT/SCHISM 骨架，潮位用 6 分潮调和，网络学习剩余的残差，模型最差退化为物理基线；PINN 两个项目直接用 PDE 残差约束网络。
 2. **先定评测口径**：数据切分、误差口径、对照基线写在跑模型之前。仓库里记录了踩到的口径问题：调和拟合漏常数项、掩码语义写反（True=考题）、随机切分让相邻测线泄漏、拿残差误差直接与整场误差比较。
 3. **负结果一并保留**：0.5 个百分点的差异按噪声处理，不写成涨点；不成立的方案和正结果一起留在仓库里。
 
@@ -45,6 +47,8 @@
 | [`docs/05_两项目详细讲解.md`](docs/05_两项目详细讲解.md) | LSTM 潮位与 CELT 内潮从头到尾的完整推导 | 深入讨论前 |
 | [`docs/06_海底地貌识别_文献综述.md`](docs/06_海底地貌识别_文献综述.md) | 海底地貌识别方向的文献梳理 | 方向调研 |
 | [`docs/小论文/`](docs/小论文/) | 四个项目各一篇叙事 + 一篇教学，共 9 篇 | 作品集、复现指导 |
+| [`projects/06_pinn_kdv_isw/README.md`](projects/06_pinn_kdv_isw/README.md) | KdV 内孤立波 PINN：反问题、双解现象、解算子学习 | PINN 复现 |
+| [`projects/07_pinn_freq_tide/README.md`](projects/07_pinn_freq_tide/README.md) | 频域内潮 PINN 路线 A：各轮尝试、诊断与当前状态 | 边值问题记录 |
 
 ---
 
@@ -61,8 +65,12 @@ ml-portfolio/
 │   │   ├── src/ notebooks/ results/
 │   ├── 04_bms_anomaly_detection/     # BMS：边缘预算 + LSTM-AE + 自监督
 │   │   ├── 01_边缘预算.py 02_异常检测.py 03_自监督预训练.py results/onnx
-│   └── 05_noaa_public_data/          # 公开数据：P1 潮位补全 + P2 SST 重构
-│       ├── p1_潮位补全/ p2_SST重构/ src/ figures/ outputs/
+│   ├── 05_noaa_public_data/          # 公开数据：P1 潮位补全 + P2 SST 重构
+│   │   ├── p1_潮位补全/ p2_SST重构/ src/ figures/ outputs/
+│   ├── 06_pinn_kdv_isw/              # PINN 复现 KdV 内孤立波：反演 + 解算子
+│   │   ├── 01_inverse_pinn.py 02_operator_kdv.py docs/
+│   └── 07_pinn_freq_tide/            # 频域内潮 PINN（进行中）：15 个实验脚本 + 记录
+│       ├── 01_fd_reference.py … 15_fd_damped_refined.py docs/
 ├── docs/                              # 知识库（见上一节）
 └── README.md
 ```
@@ -80,6 +88,8 @@ ml-portfolio/
 | 03 F3 分割 | Zenodo 1471548（CC-BY 4.0） | `src/dl_f3.sh` + `src/train.py` |
 | 04 BMS | 复用潮位项目 61,368 h 实测序列，注入 46 个异常事件 | `01_边缘预算.py` → `02_异常检测.py` → `03_自监督预训练.py` |
 | 05 公开数据 | NOAA CO-OPS / OISST v2.1 / NCEP R1 | `一键复现.sh` |
+| 06 PINN KdV | KdV 解析孤立波解（脚本内生成，无外部数据） | `01_inverse_pinn.py`、`02_operator_kdv.py` |
+| 07 频域内潮 PINN | MITgcm 陆坡算例 S5 的网格与层结（`../mitgcm-slope/sec_S5_lin`） | `07_fd_damped.py`、`15_fd_damped_refined.py` 生成 FD 参考解；算例文件需自备 |
 
 依赖写在各自项目的 `requirements.txt` 里；01、02 在 Apple Silicon（MPS）和 CPU 上都跑过。
 
@@ -93,6 +103,8 @@ ml-portfolio/
 - 02 潮位：短缺口 0.207 m 和长缺口 0.51±0.03 m 来自两套不同的缺口样本，不能取平均；递归 1.014 m 是在同一套长缺口样本上的基线。0.477 m 是单次运行的最好值，三次重复为 0.483 / 0.546 / 0.498，对外报 0.51±0.03。
 - 03 F3：0.975 来自随机切分，0.830 是外推块的结果，两者相差 0.145，其中既有相邻测线自相关带来的偏高，也有测试块本身更难的因素。
 - 05 公开数据：P1 的 2.8 cm / 4.7 cm 是已知缺口内的补全误差，任务是在历史缺测时段插值，不涉及未来预报。短缺口上它不如“调和 + 插值”，这由数据本身的特点决定。
+- 06 PINN KdV：反问题两次运行从不同初值出发，分别落到两个给出同一 η(x,t) 的参数解，两个结果都要带初值说明，不能只引用其中一个。算子学习 MAE 只在论文给定的 5 组测试参数上统计。
+- 07 频域内潮：relL2 是相对 FD 参考解算的；S5 的参考解本身在浅水段存在离散误差，当前数值是过程记录，参考解修订后的结果尚未定稿。
 
 ---
 

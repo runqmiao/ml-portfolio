@@ -1,0 +1,12 @@
+# ---- 中间数组与权重（可由脚本重跑） ----
+results/*.npz
+results/*.npy
+results/*.pt
+results/*.pth
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+# ---- 系统 ----
+.DS_Store
+results/*.log
