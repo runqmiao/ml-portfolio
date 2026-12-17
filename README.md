@@ -69,8 +69,8 @@ ml-portfolio/
 │   │   ├── p1_潮位补全/ p2_SST重构/ src/ figures/ outputs/
 │   ├── 06_pinn_kdv_isw/              # PINN 复现 KdV 内孤立波：反演 + 解算子
 │   │   ├── 01_inverse_pinn.py 02_operator_kdv.py docs/
-│   └── 07_pinn_freq_tide/            # 频域内潮 PINN（进行中）：15 个实验脚本 + 记录
-│       ├── 01_fd_reference.py … 15_fd_damped_refined.py docs/
+│   └── 07_pinn_freq_tide/            # 频域内潮 PINN（进行中）：16 个实验脚本 + 记录
+│       ├── 01_fd_reference.py … 16_fit_sup.py docs/
 ├── docs/                              # 知识库（见上一节）
 └── README.md
 ```
