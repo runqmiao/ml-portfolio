@@ -1,5 +1,12 @@
 # 更新记录
 
+## v1.2.0 — 2026-12-19
+
+- 更新 `projects/07_pinn_freq_tide` 到完成版：同步 59 个脚本、README 与 docs 图件（此前为 16 个脚本的进行中快照）。
+- 07 项目补充第 6–19 轮内容：预条件残差 PINN（ILU）、mask 归一化、3D 与 NY=16、地形条件化 3D、路线 B 频域 PINO、稀疏观测反演。
+- 主要数字：2D S5 断面 relL2 0.0171–0.0329（不同 eps / 步数），3D NY=16 0.0191，路线 B 5 折留出 mean 0.0545，地形条件化 {a05,a30} 0.0734、零样本 a15 0.0757。
+- 根 README、`PORTFOLIO.md`、`docs/README.md` 同步更新，配图换为 `docs/assets/07_precond_masknorm.png`、`docs/assets/07_round19_cond.png`。
+
 ## v1.1.0 — 2026-12-17
 
 - 新增 `projects/06_pinn_kdv_isw`：复现 arXiv:2506.14236 的两层流体 KdV 内孤立波 PINN（反问题 Case (b)、双解现象、解算子学习）。
