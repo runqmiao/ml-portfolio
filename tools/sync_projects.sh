@@ -43,6 +43,7 @@ sync_01() {
 
 sync_02() {
   rsync -a --delete "${COMMON_EXCLUDES[@]}" --exclude '数据/' \
+    --exclude 'notebooks/' --exclude 'external_covariates/' \
     "$SRC02/" "$REPO/projects/02_tide_gap_filling/"
 }
 

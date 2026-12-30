@@ -1,5 +1,11 @@
 # 更新记录
 
+## v1.3.1 — 2026-12-30
+
+- 02 LSTM 潮位补全新增 `external_covariates/`：三邻站残差 + USGS 流量 + 7 日降水协变量的长缺口优化实验，含脚本、结果表、对比图与说明。
+- 长缺口 RMSE 从整块三通道 0.477 m 降到 0.090 m（R² 0.980），短缺口 0.094 m；补充前提与局限说明。
+- 根 README、`PORTFOLIO.md`、`docs/README.md` 与 `docs/assets/02_covariates.png` 同步更新。
+
 ## v1.3.0 — 2026-12-30
 
 - 新增 `projects/08_marine_vision`：海洋视觉感知三个子项目（SAR 船舶检测、SAR 内波检测、海上视频检测与多目标跟踪）的源码、教学 notebook、文档、结果摘要与配图。

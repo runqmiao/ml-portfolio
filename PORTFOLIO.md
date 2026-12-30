@@ -37,17 +37,20 @@
 
 **数据**：Columbia River 河口 7 年逐时水位，共 61,368 点；做法是在序列上人为挖缺口（有真值可比），另留真实缺口做一致性检验。
 
-**方法**：6 分潮调和外推负责天文潮，LSTM 只学残差，一次前向输出整段缺口（direct multi-horizon），不做递归。
+**方法**：6 分潮调和外推负责天文潮，LSTM 只学残差，一次前向输出整段缺口（direct multi-horizon），不做递归。长缺口优化版在缺口内加入三邻站残差、USGS 日流量和 7 日降水协变量，用 OLS 拟合统计基线、LSTM 修正 OLS 残差。
 
 **结果**
 
 - 长缺口 RMSE 1.014 → **0.51±0.03 m**（同配置 3 次重复；单次最好 0.477 m，R² 0.439）。
 - 短缺口 0.207 m，SMAPE 20.5%，峰值匹配 97.1%，M2 相位差 +1.1°。
 - 单通道在长缺口上打不过纯调和（0.540 vs 0.532），三通道靠邻站才拉开差距。
+- 加入缺口内协变量后：长缺口 RMSE **0.090 m**（R² 0.980）、短缺口 **0.094 m**；段 4 洪水峰值 3.05–3.10 m（真值 3.11 m）。前提是邻站、流量与降水在缺口期仍可观测。
 
 <img src="docs/assets/02_block_fill.png" width="860" alt="91 天缺口补全对比">
 
-入口：[`projects/02_tide_gap_filling/README.md`](projects/02_tide_gap_filling/README.md) · 模型卡：[`MODEL_CARD.md`](projects/02_tide_gap_filling/MODEL_CARD.md)
+<img src="docs/assets/02_covariates.png" width="860" alt="协变量模型对比">
+
+入口：[`projects/02_tide_gap_filling/README.md`](projects/02_tide_gap_filling/README.md) · 协变量实验：[`external_covariates/README.md`](projects/02_tide_gap_filling/external_covariates/README.md) · 模型卡：[`MODEL_CARD.md`](projects/02_tide_gap_filling/MODEL_CARD.md)
 
 ---
 
