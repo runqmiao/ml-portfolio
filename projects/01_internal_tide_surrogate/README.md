@@ -1,5 +1,7 @@
 # CELT + Residual Neural Network：为线性内潮模型加装「非线性补丁」
 
+**从零教学 notebook**：[`notebooks/从零做CELT残差模型.ipynb`](notebooks/从零做CELT残差模型.ipynb)（26 个单元，内核 `celt_env`）。数据按 `CELT_DATA` → `ROOT/data` → 同级 `celt-residual-nn/data` 自动查找。
+
 > **当前状态（2026-12-11）**：主线为 **SCHISM 2DV 真值 + 多断面地形变体留出验证**。
 > r09 单断面（3536→79 m，202 km）打底，加上 5 个「只换地形、其余配置完全一致」的变体，
 > 用 v1/v3/v4/v5 训练、r09 完全留出测试。

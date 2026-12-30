@@ -4,6 +4,8 @@
 
 本目录复现论文的两组实验：用 PINN 从 η(x,t) 反演两层流体参数，以及学习从 (ρ, h1, a) 到孤立波解 η(X) 的解算子。实验过程中发现 Case (b) 的反问题存在一对双解，论文没有提到这一点。
 
+**从零教学 notebook**：[`notebooks/从零复现PINN解KdV内孤立波.ipynb`](notebooks/从零复现PINN解KdV内孤立波.ipynb)（33 个单元，内核 `celt_env`）。结果目录按 `KDV_RESULTS` → `ROOT/results` → 上级 `results` 自动查找。
+
 ## 1. 方程与设定
 
 两层流体、刚性盖，界面位移 η(x,t) 满足 KdV 方程：

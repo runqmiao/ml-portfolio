@@ -42,7 +42,7 @@ MET_PRODUCTS = {
 }
 
 # ---------------- P2 海温场 ----------------
-# 南海北部 + 珠江口外海 + 台湾海峡南部。中广核广东海上风电、中远海运航线都在这块。
+# 南海北部 + 珠江口外海 + 台湾海峡南部。
 BBOX = dict(lon=(105.0, 122.0), lat=(5.0, 23.0))
 # OISST v2.1 是 0.25° 日平均，1981-09 至今
 OISST_URL = ("https://www.ncei.noaa.gov/data/sea-surface-temperature-optimum-"

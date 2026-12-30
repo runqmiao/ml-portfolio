@@ -2,6 +2,8 @@
 
 两个**真跑通**的项目，全部用可以公开下载的数据，代码在本机 CPU/MPS 上跑完，指标和图表都在 `figures/`、`data/processed/` 里。
 
+**从零教学 notebook**：P1 → [`notebooks/从零完成潮位补全项目.ipynb`](notebooks/从零完成潮位补全项目.ipynb)（56 个单元）；P2 → [`notebooks/从零完成海温场重构.ipynb`](notebooks/从零完成海温场重构.ipynb)（35 个单元，内核 `celt_env`，数据目录按 `SST_DATA` → `ROOT/data/processed` → 同级 `公开数据ML_2026-12/data/processed` 查找）。
+
 目的是把《公开数据集—项目落地方案》里 P0、P1 两条线落成能复现、经得起核对的东西；同时把 12 条"数据接入坑位"逐条落到代码位置上。
 
 ---
@@ -635,6 +637,8 @@ python p1_潮位补全/30_推理.py --csv my_level.csv --station-name MyStation
 
 ## 4. P2：南海海温场重构
 
+**想从零学 P2**：打开 `notebooks/从零完成海温场重构.ipynb`，内核选 `celt_env`。35 个单元、6 张图，带执行输出；现场复算 4 张考卷 × 110 天的基线与两个 UNet 权重（与 `p2_方法对比.csv` 差 < 1e-16），另含 10 步 mini 训练与离岸距离分层误差分析。
+
 - 数据：OISST 0.25°，105–122°E / 5–23°N，2020–2021 共 731 天；陆地是 NaN，**先做海洋掩膜**，陆地写 0 并在损失里排除（不然最近邻/Laplace 会顺着陆地污染整片洞，RMSE 直接爆到 1e100）。
 - 模型：`UNet2d(base=32, depth=3, skip=True)`，1.93 M 参数，输入 4 通道（场 + 海洋掩膜 + 遮挡掩膜 + 年周期），损失只在遮挡格点上算；60 epoch，MPS 约 7 s/epoch。
 - 基线：最近邻、Laplace 填充（SOR 迭代 800 次，ω=1.0）。
@@ -728,6 +732,7 @@ p1_潮位补全/    01 体检 03 基线 04 训练 05 评估 06 异常 07 ONNX 08
                  15 余水位可解释度  16 气象消融
 p2_SST重构/     01 看场 02 基线 03 训练 04 评估
 notebooks/      从零完成潮位补全项目.ipynb（教学版，56 个单元，已带执行输出）
+                从零完成海温场重构.ipynb（P2 教学版，35 个单元，已带执行输出）
 data/raw/       原始 CSV / nc（不进 git）
 data/processed/ 中间张量与全部指标 CSV
 figures/        交付图
