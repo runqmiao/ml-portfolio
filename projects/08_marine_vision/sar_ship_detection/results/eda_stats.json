@@ -1,0 +1,131 @@
+{
+ "n_total_images": 1160,
+ "image_modes": {
+  "RGB": 1160
+ },
+ "rgb_channels_equal_count": 1126,
+ "image_width_min": 214,
+ "image_width_max": 668,
+ "image_height_min": 190,
+ "image_height_max": 526,
+ "image_width_median": 500.0,
+ "image_height_median": 333.0,
+ "total_boxes_all1160": 2587,
+ "duplicate_groups": 22,
+ "duplicate_images_involved": 47,
+ "cross_split_duplicate_groups": 12,
+ "cross_split_duplicate_list": [
+  [
+   "000001",
+   "000093"
+  ],
+  [
+   "000004",
+   "000632"
+  ],
+  [
+   "000006",
+   "000631"
+  ],
+  [
+   "000011",
+   "000227"
+  ],
+  [
+   "000033",
+   "000389",
+   "000637"
+  ],
+  [
+   "000229",
+   "000456"
+  ],
+  [
+   "000237",
+   "000634",
+   "000639"
+  ],
+  [
+   "000243",
+   "000641"
+  ],
+  [
+   "000501",
+   "000502"
+  ],
+  [
+   "000610",
+   "000615"
+  ],
+  [
+   "000739",
+   "001108"
+  ],
+  [
+   "001121",
+   "001122"
+  ]
+ ],
+ "splits": {
+  "train": {
+   "n_images": 812,
+   "n_boxes": 1801,
+   "boxes_per_image_mean": 2.218,
+   "boxes_per_image_median": 1.0,
+   "boxes_per_image_max": 29,
+   "empty_images": 0,
+   "box_area_px_median": 598.0,
+   "box_sqrt_area_px_median": 24.5,
+   "box_w_px_median": 21.0,
+   "box_h_px_median": 29.0,
+   "small_frac": 0.6341,
+   "medium_frac": 0.3415,
+   "large_frac": 0.0244
+  },
+  "val": {
+   "n_images": 116,
+   "n_boxes": 240,
+   "boxes_per_image_mean": 2.069,
+   "boxes_per_image_median": 1.0,
+   "boxes_per_image_max": 20,
+   "empty_images": 0,
+   "box_area_px_median": 604.0,
+   "box_sqrt_area_px_median": 24.6,
+   "box_w_px_median": 24.5,
+   "box_h_px_median": 29.5,
+   "small_frac": 0.5958,
+   "medium_frac": 0.3833,
+   "large_frac": 0.0208
+  },
+  "test_inshore": {
+   "n_images": 46,
+   "n_boxes": 172,
+   "boxes_per_image_mean": 3.739,
+   "boxes_per_image_median": 2.0,
+   "boxes_per_image_max": 24,
+   "empty_images": 0,
+   "box_area_px_median": 777.0,
+   "box_sqrt_area_px_median": 27.9,
+   "box_w_px_median": 38.0,
+   "box_h_px_median": 22.0,
+   "small_frac": 0.5814,
+   "medium_frac": 0.3605,
+   "large_frac": 0.0581
+  },
+  "test_offshore": {
+   "n_images": 186,
+   "n_boxes": 374,
+   "boxes_per_image_mean": 2.011,
+   "boxes_per_image_median": 1.0,
+   "boxes_per_image_max": 19,
+   "empty_images": 0,
+   "box_area_px_median": 559.0,
+   "box_sqrt_area_px_median": 23.6,
+   "box_w_px_median": 20.0,
+   "box_h_px_median": 30.5,
+   "small_frac": 0.639,
+   "medium_frac": 0.3369,
+   "large_frac": 0.0241
+  }
+ }
+}

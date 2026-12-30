@@ -1,0 +1,111 @@
+{
+  "subsets": {
+    "VIS_Onshore": {
+      "videos_total": 40,
+      "videos_annotated": 36,
+      "videos_unannotated": 4
+    },
+    "VIS_Onboard": {
+      "videos_total": 11,
+      "videos_annotated": 4,
+      "videos_unannotated": 7
+    },
+    "NIR": {
+      "videos_total": 30,
+      "videos_annotated": 23,
+      "videos_unannotated": 7
+    }
+  },
+  "total_videos": 81,
+  "total_annotated_videos": 63,
+  "total_annotated_frames": 31496,
+  "total_boxes": 234044,
+  "total_tracks": 533,
+  "raw_class_counts": {
+    "Ferry": 10645,
+    "Buoy": 3736,
+    "Vessel/ship": 166688,
+    "Speed boat": 10917,
+    "Boat": 1934,
+    "Kayak": 4308,
+    "Sail boat": 3067,
+    "Swimming person": 0,
+    "Flying bird/plane": 1138,
+    "Other": 31611
+  },
+  "yolo_class_counts": {
+    "ferry": 10645,
+    "buoy": 3736,
+    "vessel": 166688,
+    "speed_boat": 10917,
+    "small_boat": 9309
+  },
+  "yolo_class_by_subset": {
+    "VIS_Onshore": {
+      "ferry": 8415,
+      "buoy": 2973,
+      "vessel": 109755,
+      "speed_boat": 7659,
+      "small_boat": 7554
+    },
+    "VIS_Onboard": {
+      "ferry": 0,
+      "buoy": 91,
+      "vessel": 2785,
+      "speed_boat": 170,
+      "small_boat": 179
+    },
+    "NIR": {
+      "ferry": 2230,
+      "buoy": 672,
+      "vessel": 54148,
+      "speed_boat": 3088,
+      "small_boat": 1576
+    }
+  },
+  "conditions": {
+    "clear": 37,
+    "haze": 4,
+    "nir_clear": 22
+  },
+  "resolutions": {
+    "1920x1080": 63
+  },
+  "fps_counts": {
+    "30.0": 63
+  },
+  "track_length": {
+    "n": 533,
+    "mean": 423.7373358348968,
+    "median": 478.0,
+    "min": 2,
+    "max": 600
+  },
+  "boxes_per_nonempty_frame": {
+    "mean": 7.552222222222222,
+    "max": 19
+  },
+  "objects_per_gt_frame_hist": {
+    "0": 464,
+    "1": 1462,
+    "2": 912,
+    "3": 2112,
+    "4": 2014,
+    "5": 2730,
+    "6": 5565,
+    "7": 3658,
+    "8": 1796,
+    "9": 3670,
+    "10": 1725,
+    "11": 2062,
+    "12": 532,
+    "13": 564,
+    "14": 492,
+    "15": 1362,
+    "16": 253,
+    "17": 14,
+    "18": 108,
+    "19": 174,
+    "20": 291
+  }
+}

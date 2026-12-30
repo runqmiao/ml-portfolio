@@ -1,6 +1,6 @@
 # 项目作品集
 
-七个与海洋、地球物理和工程时序相关的机器学习项目（01–07 已完成）。代码、脚本和结果图都在 `projects/`，方法与文献笔记在 `docs/`。每个项目都能单独跑，数据与权重不进仓库，获取方式写在各自的 README 里。
+八个与海洋、地球物理和工程时序相关的机器学习项目（01–08 已完成）。代码、脚本和结果图都在 `projects/`，方法与文献笔记在 `docs/`。每个项目都能单独跑，数据与权重不进仓库，获取方式写在各自的 README 里。
 
 | # | 项目 | 问题 | 主要结果 |
 |---|---|---|---|
@@ -11,6 +11,7 @@
 | 05 | NOAA 公开数据复现 | 补全 + 空间重构 | 87 天缺口 4.7 cm；SST RMSE 0.164 ℃ |
 | 06 | PINN 复现 KdV 内孤立波 | 物理约束神经网络 / 反问题 | 反演 ρ 误差 0.02%，场 relL2 0.0033 |
 | 07 | PINN 解频域内潮边值问题 | 边值问题 PINN | S5 断面 relL2 0.0171；3D 0.0191；路线 B 0.0545 |
+| 08 | 海洋视觉感知（SAR 船舶 / SAR 内波 / 海上视频 MOT） | 目标检测 + 多目标跟踪 | 混合训练 HRSID AP50 0.869、SSDD 0.973；SAR 内波 AP50 0.807；SMD 类别无关 AP50 0.539、MOTA 0.23 / IDF1 0.54 |
 
 ---
 
@@ -141,6 +142,38 @@
 
 ---
 
+## 08 海洋视觉感知：SAR 船舶检测、SAR 内波检测与海上视频多目标跟踪
+
+三个子项目都用 YOLO11s，各自独立准备数据和评估，指标按 COCO 口径计算。目录 `projects/08_marine_vision/` 下保留源码、教学 notebook、图、文档和结果摘要；原始数据、权重和 `results/runs/` 不入库。
+
+**SAR 船舶检测（SSDD → HRSID）**
+
+- SSDD 同分布 test（232 张 / 546 框）：AP50 0.967、AP50-95 0.635。
+- SSDD 权重零样本测 HRSID test：AP50 0.658、AP50-95 0.383；在 HRSID train 微调 20 轮后升到 0.863 / 0.560，但回测 SSDD 掉到 0.753 / 0.446。
+- 混合训练（SSDD train 812 + HRSID train 3922，20 轮）：HRSID test AP50 0.869 / AP50-95 0.556，SSDD test AP50 0.973 / AP50-95 0.668，两个域同时保住。
+
+<img src="docs/assets/08_marine_ship.png" width="920" alt="SAR 船舶检测：混合训练与单域微调对比">
+
+**SAR 内波检测（S1-IW-2023）**
+
+- 50 epoch 基线 COCO test（74 张 / 108 框）：AP50 0.807、AP50-95 0.508、AP75 0.561；conf=0.25 时 P 0.764 / R 0.778 / F1 0.771。
+- 延长到 100 epoch 后 YOLO 内部 val mAP50-95 从 0.473 升到 0.529，但 COCO test AP50-95 降到 0.454；默认模型保留 50 epoch 基线。
+
+<img src="docs/assets/08_marine_wave.png" width="920" alt="SAR 内波检测：50 epoch 与 100 epoch 评估口径对比">
+
+**海上视频检测与多目标跟踪（SMD）**
+
+- 检测：SMD 63 个有标注视频按视频级划分 44 / 9 / 10，YOLO11s 训练 20 轮早停；test 5 类 mAP50 0.133，类别无关 AP50 0.539。
+- 跟踪：4 个 15 fps 序列评 ByteTrack / BoT-SORT，汇总 MOTA 0.23、MOTP 0.74、IDF1 0.54；BoT-SORT 船载序列 MOTA 0.761、IDF1 0.883、零 IDSW。
+- 关闭 mosaic 续训对照：类别无关 AP50 0.539 → 0.584、阈值 F1 0.471 → 0.487，但 5 类 mAP 持平、val 5 类 AP50 大幅下降、IDSW 变差。
+- ONNX 导出数值一致（平均绝对误差 4.17e-05，NMS 后 15 框一致）；本机 CPU 端到端 77.6 ms → 75.3 ms，约 1.03×。
+
+<img src="docs/assets/08_marine_mot.png" width="920" alt="SMD 海上视频检测与跟踪：基线与关闭 mosaic 续训对比">
+
+入口：[`projects/08_marine_vision/README.md`](projects/08_marine_vision/README.md)
+
+---
+
 ## 知识库
 
 `docs/` 下是配套的文字材料，供查文献背景和方法细节。
@@ -157,7 +190,7 @@
 ## 复现
 
 ```bash
-# 把七个源项目重新同步进本仓库（幂等，按编号）
+# 把八个源项目重新同步进本仓库（幂等，按编号）
 bash tools/sync_projects.sh          # 全部
 bash tools/sync_projects.sh 02 04    # 指定项目
 ```

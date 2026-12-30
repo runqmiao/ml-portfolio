@@ -1,0 +1,59 @@
+{
+  "dataset": "S1-IW-2023",
+  "n_total_images": 742,
+  "n_total_boxes": 1033,
+  "categories": [
+    {
+      "supercategory": "none",
+      "id": 1,
+      "name": "internal wave"
+    }
+  ],
+  "splits": {
+    "train": {
+      "n_images": 593,
+      "n_boxes": 814,
+      "boxes_per_image_mean": 1.373,
+      "boxes_per_image_median": 1.0,
+      "boxes_per_image_max": 5,
+      "empty_images": 0,
+      "bbox_w_median": 417.5,
+      "bbox_h_median": 758.5,
+      "bbox_sqrt_area_median": 549.5,
+      "bbox_area_frac_median": 0.288,
+      "bbox_area_frac_min": 0.0075,
+      "bbox_area_frac_max": 0.9835,
+      "width_gt_height_frac": 0.1732
+    },
+    "val": {
+      "n_images": 75,
+      "n_boxes": 111,
+      "boxes_per_image_mean": 1.48,
+      "boxes_per_image_median": 1.0,
+      "boxes_per_image_max": 4,
+      "empty_images": 0,
+      "bbox_w_median": 401.0,
+      "bbox_h_median": 790.0,
+      "bbox_sqrt_area_median": 554.2,
+      "bbox_area_frac_median": 0.2929,
+      "bbox_area_frac_min": 0.0209,
+      "bbox_area_frac_max": 0.9065,
+      "width_gt_height_frac": 0.1532
+    },
+    "test": {
+      "n_images": 74,
+      "n_boxes": 108,
+      "boxes_per_image_mean": 1.459,
+      "boxes_per_image_median": 1.0,
+      "boxes_per_image_max": 3,
+      "empty_images": 0,
+      "bbox_w_median": 412.5,
+      "bbox_h_median": 731.5,
+      "bbox_sqrt_area_median": 556.9,
+      "bbox_area_frac_median": 0.2958,
+      "bbox_area_frac_min": 0.017,
+      "bbox_area_frac_max": 0.8412,
+      "width_gt_height_frac": 0.1667
+    }
+  }
+}

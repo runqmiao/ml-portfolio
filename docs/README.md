@@ -26,6 +26,7 @@
 | `小论文/01–04_*·教学.md` | 从想法到复现的全流程施工图，每步有验收数字和"错了会看到什么" | 不是 API 文档 |
 | [`projects/06_pinn_kdv_isw/README.md`](../projects/06_pinn_kdv_isw/README.md) | KdV 内孤立波 PINN 复现：反问题、双解现象、解算子学习 | 不是教程，按论文设置记录 |
 | [`projects/07_pinn_freq_tide/README.md`](../projects/07_pinn_freq_tide/README.md) | 频域内潮 PINN：预条件残差、2D/3D、地形条件化、反演与路线 B | 不是定稿论文 |
+| [`projects/08_marine_vision/README.md`](../projects/08_marine_vision/README.md) | 海洋视觉感知：SAR 船舶检测、SAR 内波检测、海上视频检测与跟踪 | 三个子项目各自独立评估 |
 
 ## 三条使用原则
 

@@ -5,13 +5,13 @@
 [![Python](https://img.shields.io/badge/python-3.10%2B-3b6ea5.svg)]()
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.x-ee4c2c.svg)]()
 
-七个项目：内潮代理模型、LSTM 潮位缺测补全、F3 地震相分割、BMS 时序异常检测、NOAA 公开数据复现、PINN 复现 KdV 内孤立波、PINN 解频域内潮边值问题。每个项目目录里有独立 README，写清数据、方法、结果和适用范围。
+八个项目：内潮代理模型、LSTM 潮位缺测补全、F3 地震相分割、BMS 时序异常检测、NOAA 公开数据复现、PINN 复现 KdV 内孤立波、PINN 解频域内潮边值问题、海洋视觉感知（SAR 船舶检测、SAR 内波检测、海上视频多目标跟踪）。每个项目目录里有独立 README，写清数据、方法、结果和适用范围。
 
 带结果图的总览页见 [PORTFOLIO.md](PORTFOLIO.md)。数据和权重不进仓库，各项目 README 给出下载或生成方式。
 
 ---
 
-## 1. 七个项目
+## 1. 八个项目
 
 | # | 目录 | 项目 | 问题类型 | 主要结果 |
 |---|---|---|---|---|
@@ -22,8 +22,11 @@
 | 05 | [`projects/05_noaa_public_data`](projects/05_noaa_public_data/) | 公开数据双项目（P1 潮位补全 / P2 海温场重构） | 补全 + 空间重构 | 7 天缺口 **2.8 cm**、87 天 4.7 cm；SST 重构 RMSE **0.535 → 0.164 ℃** |
 | 06 | [`projects/06_pinn_kdv_isw`](projects/06_pinn_kdv_isw/) | PINN 复现：两层流体 KdV 内孤立波 | 物理约束神经网络 / 反问题 | 反演 ρ 误差 **0.02%**、h1/h2 1.60%、场 relL2 0.0033；算子 MAE 3.1e-4–5.5e-4（100 组） |
 | 07 | [`projects/07_pinn_freq_tide`](projects/07_pinn_freq_tide/) | PINN 解频域内潮边值问题 | 边值问题 PINN | 预条件残差 + mask 归一化后 S5 断面 relL2 **0.0171–0.0329**（eps 0–0.1）；3D NY=16 **0.0191**；路线 B 留出 mean 0.0545 |
+| 08 | [`projects/08_marine_vision`](projects/08_marine_vision/) | 海洋视觉感知（SAR 船舶 / SAR 内波 / 海上视频 MOT） | 目标检测 + 多目标跟踪 | SAR 船舶混合训练 HRSID AP50 **0.869**、SSDD **0.973**；SAR 内波 test AP50 **0.807**；SMD 类别无关 AP50 0.539、跟踪 MOTA 0.23 / IDF1 0.54 |
 
 每个项目目录里有独立 README（问题、数据、方法、结果、适用范围、复现入口），本文只做索引。
+
+**从零教学 notebook**（每个项目 `notebooks/` 下，内核 `celt_env`，都带执行输出）：01 `从零做CELT残差模型`、02 `从零完成潮位缺测补全`、03 `从零完成地震相分割`、04 `从零补齐BMS算法三件套`、05 `从零完成潮位补全项目` + `从零完成海温场重构`、06 `从零复现PINN解KdV内孤立波`、07 `从零复现PINN解频域内潮`、08 `从零完成SAR船舶检测` + `从零完成SAR内波检测` + `从零完成海上视频检测与跟踪` + `ONNX导出与推理延迟测试`。
 
 ---
 
@@ -49,6 +52,7 @@
 | [`docs/小论文/`](docs/小论文/) | 四个项目各一篇叙事 + 一篇教学，共 9 篇 | 作品集、复现指导 |
 | [`projects/06_pinn_kdv_isw/README.md`](projects/06_pinn_kdv_isw/README.md) | KdV 内孤立波 PINN：反问题、双解现象、解算子学习 | PINN 复现 |
 | [`projects/07_pinn_freq_tide/README.md`](projects/07_pinn_freq_tide/README.md) | 频域内潮 PINN：预条件残差、mask 归一化、3D 条件化、反演与路线 B | 边值问题记录 |
+| [`projects/08_marine_vision/README.md`](projects/08_marine_vision/README.md) | 海洋视觉感知：SAR 船舶检测、SAR 内波检测、海上视频检测与跟踪的三份记录 | 视觉任务汇总 |
 
 ---
 
@@ -58,19 +62,21 @@
 ml-portfolio/
 ├── projects/
 │   ├── 01_internal_tide_surrogate/   # 内潮代理：CELT 残差 + 多断面 LSTM
-│   │   ├── src/ scripts/ docs/ results/   # 代码、实验文档、结果图
+│   │   ├── src/ scripts/ docs/ results/ notebooks/   # 代码、实验文档、结果图、从零教学 notebook
 │   ├── 02_tide_gap_filling/          # 潮位补全：调和 + LSTM 残差 + 共形区间
-│   │   ├── src/ app.py predict.py step*.py
+│   │   ├── src/ app.py predict.py step*.py notebooks/
 │   ├── 03_f3_facies_segmentation/    # F3 分割：三种切分口径对照
 │   │   ├── src/ notebooks/ results/
 │   ├── 04_bms_anomaly_detection/     # BMS：边缘预算 + LSTM-AE + 自监督
 │   │   ├── 01_边缘预算.py 02_异常检测.py 03_自监督预训练.py results/onnx
 │   ├── 05_noaa_public_data/          # 公开数据：P1 潮位补全 + P2 SST 重构
-│   │   ├── p1_潮位补全/ p2_SST重构/ src/ figures/ outputs/
+│   │   ├── p1_潮位补全/ p2_SST重构/ src/ figures/ outputs/ notebooks/
 │   ├── 06_pinn_kdv_isw/              # PINN 复现 KdV 内孤立波：反演 + 解算子
-│   │   ├── 01_inverse_pinn.py 02_operator_kdv.py docs/
-│   └── 07_pinn_freq_tide/            # 频域内潮 PINN：预条件残差 + 3D 条件化 + 路线 B
-│       ├── 01_fd_reference.py … 59_cond_feature_probe.py docs/
+│   │   ├── 01_inverse_pinn.py 02_operator_kdv.py docs/ notebooks/
+│   ├── 07_pinn_freq_tide/            # 频域内潮 PINN：预条件残差 + 3D 条件化 + 路线 B
+│   │   ├── 01_fd_reference.py … 59_cond_feature_probe.py docs/ notebooks/
+│   └── 08_marine_vision/             # 海洋视觉感知：SAR 船舶 / SAR 内波 / 海上视频 MOT
+│       ├── sar_ship_detection/ sar_internal_wave/ maritime_video_mot/
 ├── docs/                              # 知识库（见上一节）
 └── README.md
 ```
@@ -90,6 +96,7 @@ ml-portfolio/
 | 05 公开数据 | NOAA CO-OPS / OISST v2.1 / NCEP R1 | `一键复现.sh` |
 | 06 PINN KdV | KdV 解析孤立波解（脚本内生成，无外部数据） | `01_inverse_pinn.py`、`02_operator_kdv.py` |
 | 07 频域内潮 PINN | MITgcm 陆坡算例 S5 的网格与层结（`../mitgcm-slope/sec_S5_lin`） | `07_fd_damped.py`、`15_fd_damped_refined.py` 生成 FD 参考解；算例文件需自备 |
+| 08 海洋视觉感知 | SSDD、HRSID、S1-IW-2023、SMD | 各子项目 README 的 `scripts/` 与 `src/`：下载、转 YOLO、训练和评估 |
 
 依赖写在各自项目的 `requirements.txt` 里；01、02 在 Apple Silicon（MPS）和 CPU 上都跑过。
 
@@ -105,6 +112,7 @@ ml-portfolio/
 - 05 公开数据：P1 的 2.8 cm / 4.7 cm 是已知缺口内的补全误差，任务是在历史缺测时段插值，不涉及未来预报。短缺口上它不如“调和 + 插值”，这由数据本身的特点决定。
 - 06 PINN KdV：反问题两次运行从不同初值出发，分别落到两个给出同一 η(x,t) 的参数解，两个结果都要带初值说明，不能只引用其中一个。算子学习 MAE 只在论文给定的 5 组测试参数上统计。
 - 07 频域内潮：relL2 都是相对 FD 参考解算的。2D 主结果 0.0171（eps=0.05，mask 归一化）到 0.0329（eps=0，30000 步）对应不同阻尼与训练步数；3D NY=16 的 0.0191 是 12000 步单次结果；路线 B 的 0.0545 是 25 个断面 5 折留出的平均误差；条件化 3D 的 0.0734（a05+a30 联合）和零样本 a15 0.0757 只在 S5×8 列、指定地形集合上验证过，未见地形形状与幅度外推仍失效。
+- 08 海洋视觉：SAR 船舶的 0.869/0.973 是混合训练 20 轮的 HRSID test AP50 与 SSDD test AP50，单域微调回测 SSDD 会掉到 0.753；SAR 内波的 0.807 是 50 epoch 基线在 COCO test 口径的 AP50，100 epoch 只在 YOLO 内部 val 上涨、COCO test 降到 0.769；海上视频的 5 类 mAP50 0.133 和类别无关 AP50 0.539 是两套口径，跟踪汇总 0.23 来自自写简化 CLEAR MOT，只用于项目内对比。
 
 ---
 

@@ -1,5 +1,12 @@
 # 更新记录
 
+## v1.3.0 — 2026-12-30
+
+- 新增 `projects/08_marine_vision`：海洋视觉感知三个子项目（SAR 船舶检测、SAR 内波检测、海上视频检测与多目标跟踪）的源码、教学 notebook、文档、结果摘要与配图。
+- 清理三个子项目 README / docs / notebook 中的非项目表述，并将文档命令里的本机绝对路径改为通用命令。
+- 根 README、`PORTFOLIO.md`、`docs/README.md` 扩展到八个项目，新增 `docs/assets/08_marine_ship.png`、`08_marine_wave.png`、`08_marine_mot.png`。
+- `tools/sync_projects.sh` 增加 08 海洋视觉的三子项目同步与结果摘要筛选。
+
 ## v1.2.0 — 2026-12-19
 
 - 更新 `projects/07_pinn_freq_tide` 到完成版：同步 59 个脚本、README 与 docs 图件（此前为 16 个脚本的进行中快照）。

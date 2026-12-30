@@ -1,0 +1,205 @@
+{
+  "detection": {
+    "train": {
+      "videos": [
+        "MVI_1451_VIS_Haze",
+        "MVI_1452_VIS_Haze",
+        "MVI_1469_VIS",
+        "MVI_1478_VIS",
+        "MVI_1479_VIS",
+        "MVI_1481_VIS",
+        "MVI_1482_VIS",
+        "MVI_1484_VIS",
+        "MVI_1578_VIS",
+        "MVI_1582_VIS",
+        "MVI_1592_VIS",
+        "MVI_1610_VIS",
+        "MVI_1612_VIS",
+        "MVI_1615_VIS",
+        "MVI_1619_VIS",
+        "MVI_1620_VIS",
+        "MVI_1622_VIS",
+        "MVI_1623_VIS",
+        "MVI_1624_VIS",
+        "MVI_1625_VIS",
+        "MVI_1626_VIS",
+        "MVI_1627_VIS",
+        "MVI_1640_VIS",
+        "MVI_1644_VIS",
+        "MVI_1645_VIS",
+        "MVI_1646_VIS",
+        "MVI_0797_VIS_OB",
+        "MVI_0801_VIS_OB",
+        "MVI_1468_NIR",
+        "MVI_1520_NIR",
+        "MVI_1521_NIR",
+        "MVI_1522_NIR",
+        "MVI_1525_NIR",
+        "MVI_1526_NIR",
+        "MVI_1528_NIR",
+        "MVI_1529_NIR",
+        "MVI_1530_NIR",
+        "MVI_1532_NIR",
+        "MVI_1538_NIR",
+        "MVI_1539_NIR",
+        "MVI_1548_NIR",
+        "MVI_1550_NIR",
+        "MVI_1551_NIR",
+        "MVI_1552_NIR"
+      ],
+      "n_videos": 44,
+      "images": 1465,
+      "boxes": 7639,
+      "empty_label_images": 2,
+      "class_boxes": {
+        "vessel": 6452,
+        "small_boat": 263,
+        "speed_boat": 409,
+        "buoy": 92,
+        "ferry": 423
+      }
+    },
+    "val": {
+      "videos": [
+        "MVI_1486_VIS",
+        "MVI_1583_VIS",
+        "MVI_1613_VIS",
+        "MVI_1614_VIS",
+        "MVI_1617_VIS",
+        "MVI_0790_VIS_OB",
+        "MVI_1523_NIR",
+        "MVI_1524_NIR",
+        "MVI_1545_NIR"
+      ],
+      "n_videos": 9,
+      "images": 480,
+      "boxes": 3691,
+      "empty_label_images": 30,
+      "class_boxes": {
+        "vessel": 3142,
+        "buoy": 72,
+        "small_boat": 46,
+        "ferry": 196,
+        "speed_boat": 235
+      }
+    },
+    "test": {
+      "videos": [
+        "MVI_1448_VIS_Haze",
+        "MVI_1474_VIS",
+        "MVI_1584_VIS",
+        "MVI_1587_VIS",
+        "MVI_1609_VIS",
+        "MVI_0799_VIS_OB",
+        "MVI_0895_NIR_Haze",
+        "MVI_1463_NIR",
+        "MVI_1527_NIR",
+        "MVI_1541_NIR"
+      ],
+      "n_videos": 10,
+      "images": 519,
+      "boxes": 5136,
+      "empty_label_images": 12,
+      "class_boxes": {
+        "vessel": 3971,
+        "speed_boat": 255,
+        "small_boat": 496,
+        "ferry": 247,
+        "buoy": 167
+      }
+    }
+  },
+  "tracking_test": {
+    "MVI_1609_VIS": {
+      "subset": "VIS_Onshore",
+      "source_fps": 30.0,
+      "track_fps": 15.0,
+      "stride": 2,
+      "seq_length": 253,
+      "gt_boxes": 4291,
+      "n_gt_tracks": 19,
+      "class_boxes": {
+        "vessel": 2024,
+        "ferry": 506,
+        "small_boat": 1761
+      }
+    },
+    "MVI_1448_VIS_Haze": {
+      "subset": "VIS_Onshore",
+      "source_fps": 30.0,
+      "track_fps": 15.0,
+      "stride": 2,
+      "seq_length": 302,
+      "gt_boxes": 2310,
+      "n_gt_tracks": 9,
+      "class_boxes": {
+        "vessel": 1605,
+        "speed_boat": 705
+      }
+    },
+    "MVI_0799_VIS_OB": {
+      "subset": "VIS_Onboard",
+      "source_fps": 30.0,
+      "track_fps": 15.0,
+      "stride": 2,
+      "seq_length": 300,
+      "gt_boxes": 280,
+      "n_gt_tracks": 5,
+      "class_boxes": {
+        "vessel": 195,
+        "speed_boat": 85
+      }
+    },
+    "MVI_1463_NIR": {
+      "subset": "NIR",
+      "source_fps": 30.0,
+      "track_fps": 15.0,
+      "stride": 2,
+      "seq_length": 159,
+      "gt_boxes": 2779,
+      "n_gt_tracks": 19,
+      "class_boxes": {
+        "vessel": 2760,
+        "buoy": 19
+      }
+    }
+  },
+  "sampling": {
+    "output_size": [
+      960,
+      540
+    ],
+    "detection_stride": {
+      "train": 15,
+      "val": 10,
+      "test": 10
+    },
+    "tracking_stride": 2
+  },
+  "data_yaml": "/Users/miaorunqiao/mrq/mrqq/机器学习/海洋视觉感知_2026-12/maritime_video_mot/data/processed/detection/data.yaml",
+  "detection_taxonomy": {
+    "names": [
+      "ferry",
+      "buoy",
+      "vessel",
+      "speed_boat",
+      "small_boat"
+    ],
+    "names_zh": {
+      "ferry": "渡轮",
+      "buoy": "浮标",
+      "vessel": "轮船",
+      "speed_boat": "快艇",
+      "small_boat": "小型船艇"
+    },
+    "raw_to_yolo": {
+      "1": 0,
+      "2": 1,
+      "3": 2,
+      "4": 3,
+      "5": 4,
+      "6": 4,
+      "7": 4
+    }
+  }
+}
